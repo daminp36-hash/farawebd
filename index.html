@@ -1,0 +1,626 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FARA - Dream • Create • Build</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<style>
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:Tahoma,sans-serif;background:#070510;color:#fff;display:flex;min-height:100vh}
+  .sidebar{width:220px;background:#0d0a1f;border-left:1px solid #a855f7;padding:20px;position:fixed;height:100vh;right:0;top:0;display:flex;flex-direction:column;align-items:center;z-index:100}
+  .logo{width:70px;height:70px;border-radius:50%;background:linear-gradient(135deg,#a855f7,#00d4ff);display:flex;align-items:center;justify-content:center;font-size:2rem;font-weight:bold;margin-bottom:25px;box-shadow:0 0 20px #a855f7}
+  .side-nav{width:100%;display:flex;flex-direction:column;gap:8px}
+  .side-nav a{color:#c9b8ff;text-decoration:none;padding:10px;border-radius:10px;display:flex;gap:10px;align-items:center;font-size:.9rem}
+  .side-nav a:hover,.side-nav a.active{background:#2a1a5e;color:#fff}
+  .side-footer{margin-top:auto;text-align:center;font-size:.8rem;color:#b8a5e8}
+  .main{margin-right:220px;flex:1;display:flex;flex-direction:column}
+  .header{display:flex;justify-content:space-between;align-items:center;padding:15px 30px;background:#0d0a1f;border-bottom:1px solid #a855f7;position:sticky;top:0;z-index:10}
+  .header .logo-small{display:flex;gap:8px;align-items:center;font-weight:bold}
+  .header .logo-small span{width:30px;height:30px;border-radius:50%;background:linear-gradient(135deg,#a855f7,#00d4ff);display:flex;align-items:center;justify-content:center}
+  .header-nav{display:flex;gap:20px}
+  .header-nav a{color:#c9b8ff;text-decoration:none;font-size:.9rem}
+  .header-nav a:hover{color:#fff}
+  .header-right{display:flex;gap:10px;align-items:center}
+  .search-box{background:#191233;border-radius:20px;padding:5px 12px;display:flex;gap:5px;align-items:center}
+  .search-box input{background:transparent;border:none;outline:none;color:#fff;width:120px}
+  .btn-ico{width:36px;height:36px;border-radius:50%;border:none;background:linear-gradient(135deg,#a855f7,#00d4ff);color:#fff;cursor:pointer;font-size:1rem;position:relative}
+  .hero{padding:60px 40px;background:linear-gradient(135deg,#1a0b3d,#0d0a1f);position:relative}
+  .hero h1{font-size:3.5rem;background:linear-gradient(90deg,#fff,#c084fc,#00d4ff);-webkit-background-clip:text;background-clip:text;color:transparent}
+  .hero h2{color:#fff;margin:10px 0}
+  .hero p{color:#c9b8ff;max-width:600px;margin-bottom:20px;line-height:1.7}
+  .hero-btns{display:flex;gap:10px}
+  .btn-main{background:linear-gradient(90deg,#a855f7,#00d4ff);border:none;color:#fff;padding:10px 24px;border-radius:25px;cursor:pointer;font-family:inherit}
+  .btn-out{background:transparent;border:1px solid #fff;color:#fff;padding:10px 24px;border-radius:25px;cursor:pointer;font-family:inherit}
+  .section{padding:25px 40px}
+  .cards{display:grid;grid-template-columns:2fr 1.5fr 1.2fr;gap:15px}
+  .card{background:#140e2c;border:1px solid #a855f7;border-radius:15px;padding:15px}
+  .card h3{margin-bottom:10px;color:#fff}
+  .proj-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .proj{background:#0e0a1e;border-radius:10px;overflow:hidden;cursor:pointer;border:1px solid #a855f7}
+  .proj img{width:100%;height:100px;object-fit:cover}
+  .proj .info{padding:8px}
+  .proj .info p{color:#a855f7;font-size:.75rem}
+  .news-item{display:flex;gap:8px;margin-bottom:10px}
+  .news-item img{width:55px;height:45px;object-fit:cover;border-radius:6px}
+  .news-item h5{font-size:.85rem}
+  .news-item p{font-size:.7rem;color:#b8a5e8}
+  .cards2{display:grid;grid-template-columns:1fr 1fr 1fr;gap:15px;padding:0 40px 25px}
+  .card2{background:#140e2c;border:1px solid #a855f7;border-radius:15px;padding:15px;display:flex;justify-content:space-between;align-items:center}
+  .card2 i{font-size:2rem;color:#00d4ff}
+  .store{padding:25px 40px}
+  .store-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:15px}
+  .store-item{background:#140e2c;border:1px solid #a855f7;border-radius:12px;padding:12px;text-align:center}
+  .store-item img{width:100%;height:100px;object-fit:cover;border-radius:8px}
+  .store-item .price{color:#00d4ff;margin:5px 0}
+  .store-item button{width:100%;margin-top:5px}
+  .games-section{padding:25px 40px}
+  .games-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:15px}
+  .game-card{background:#140e2c;border:1px solid #a855f7;border-radius:15px;overflow:hidden;transition:transform .15s}
+  .game-card:hover{transform:translateY(-4px)}
+  .game-card img{width:100%;height:130px;object-fit:cover}
+  .game-card .g-info{padding:12px}
+  .game-card h4{color:#fff;margin-bottom:4px}
+  .game-card p{color:#b8a5e8;font-size:.8rem}
+  .game-card .g-tag{display:inline-block;background:#a855f7;color:#fff;font-size:.7rem;padding:2px 8px;border-radius:10px;margin-top:5px}
+  .support-section{padding:25px 40px}
+  .support-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:15px}
+  .support-card{background:#140e2c;border:1px solid #a855f7;border-radius:15px;padding:20px;text-align:center}
+  .support-card i{font-size:2rem;color:#00d4ff;margin-bottom:10px;display:block}
+  .support-card h4{color:#fff;margin-bottom:6px}
+  .support-card a,.support-card p{color:#c9b8ff;text-decoration:none;font-size:.9rem;direction:ltr;display:block}
+  .contact-form{padding:25px 40px}
+  .contact-form form{background:#140e2c;border:1px solid #a855f7;border-radius:15px;padding:20px;max-width:500px}
+  .contact-form input,.contact-form textarea{width:100%;padding:10px;margin:8px 0;border-radius:8px;border:1px solid #a855f7;background:#0d0a1f;color:#fff;font-family:inherit}
+  .contact-form textarea{resize:vertical;min-height:80px}
+  .faq{padding:25px 40px}
+  .faq-item{background:#140e2c;border:1px solid #a855f7;border-radius:10px;padding:15px;margin-bottom:10px;cursor:pointer}
+  .faq-item h4{color:#fff;font-size:.9rem}
+  .faq-item p{color:#c9b8ff;font-size:.8rem;margin-top:8px;display:none}
+  .faq-item.open p{display:block}
+  footer{background:#0a0718;border-top:1px solid #a855f7;padding:12px 40px;display:flex;justify-content:space-between;font-size:.8rem;color:#b8a5e8;margin-top:auto;flex-wrap:wrap;gap:10px}
+  .panel{position:fixed;top:70px;left:30px;width:280px;background:#120c28;border:1px solid #a855f7;border-radius:12px;padding:15px;z-index:100}
+  .panel input{width:100%;padding:8px;margin:6px 0;border-radius:6px;border:1px solid #a855f7;background:#0d0a1f;color:#fff;font-family:inherit}
+  .hidden{display:none!important}
+  .modal{position:fixed;inset:0;background:rgba(0,0,0,.7);display:flex;justify-content:center;align-items:center;z-index:200}
+  .modal-box{background:#120c28;border:1px solid #a855f7;border-radius:12px;padding:20px;max-width:400px;width:90%}
+  .toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#1a1235;border:1px solid #a855f7;padding:10px 20px;border-radius:20px;z-index:300}
+  .err{color:#ff5c8a;font-size:.75rem}
+  .badge{position:absolute;top:-3px;right:-3px;background:#d33;color:#fff;font-size:.65rem;padding:1px 5px;border-radius:10px}
+  .section-title{font-size:1.3rem;margin-bottom:15px;color:#fff;text-shadow:0 0 10px #a855f7}
+  @media(max-width:900px){.cards,.cards2{grid-template-columns:1fr}.sidebar{width:70px}.main{margin-right:70px}.side-nav a span,.side-footer{display:none}}
+  @media (max-width: 768px) {
+    .sidebar {
+        width: 60px;
+        padding: 10px 5px;
+    }
+    .logo {
+        width: 40px;
+        height: 40px;
+        font-size: 1.1rem;
+        margin-bottom: 15px;
+    }
+    .side-nav a span,
+    .side-footer {
+        display: none;
+    }
+    .side-nav a {
+        justify-content: center;
+        padding: 10px 0;
+        font-size: 0;
+    }
+    .side-nav a i {
+        font-size: 1.1rem;
+    }
+    .main {
+        margin-right: 60px;
+        width: calc(100% - 60px);
+    }
+    .header {
+        padding: 10px;
+        flex-wrap: wrap;
+        gap: 6px;
+    }
+    .header-nav {
+        display: none;
+    }
+    .search-box input {
+        width: 70px;
+        font-size: .8rem;
+    }
+    .hero {
+        padding: 25px 15px;
+    }
+    .hero h1 {
+        font-size: 2.2rem;
+    }
+    .hero h2 {
+        font-size: 1rem;
+    }
+    .hero p {
+        font-size: .85rem;
+    }
+    .section, .games-section, .store, .support-section, .contact-form, .faq {
+        padding: 15px 10px;
+    }
+    .cards, .cards2 {
+        grid-template-columns: 1fr;
+    }
+    .games-grid, .store-grid, .support-grid {
+        grid-template-columns: 1fr;
+    }
+    .panel {
+        left: 5px;
+        right: 65px;
+        width: auto;
+    }
+    footer {
+        flex-direction: column;
+        gap: 8px;
+        text-align: center;
+        padding: 10px;
+    }
+}
+</style>
+</head>
+<body>
+
+<aside class="sidebar">
+  <div class="logo">F</div>
+  <nav class="side-nav">
+    <a href="#" class="active"><i class="fas fa-home"></i><span>خانه</span></a>
+    <a href="#games"><i class="fas fa-gamepad"></i><span>بازی‌ها</span></a>
+    <a href="#store"><i class="fas fa-shopping-cart"></i><span>فروشگاه</span></a>
+    <a href="#downloads"><i class="fas fa-download"></i><span>دانلودها</span></a>
+    <a href="#support"><i class="fas fa-headset"></i><span>پشتیبانی</span></a>
+    <a href="#contact"><i class="fas fa-envelope"></i><span>تماس</span></a>
+    <a href="#faq"><i class="fas fa-question-circle"></i><span>سوالات</span></a>
+  </nav>
+  <div class="side-footer">
+    <strong>FARA</strong><br>Dream • Create • Build
+  </div>
+</aside>
+
+<div class="main">
+  <header class="header">
+    <div class="logo-small"><span>F</span> Fara</div>
+    <nav class="header-nav">
+      <a href="#">خانه</a>
+      <a href="#games">بازی‌ها</a>
+      <a href="#support">پشتیبانی</a>
+      <a href="#contact">تماس</a>
+    </nav>
+    <div class="header-right">
+      <div class="search-box"><i class="fas fa-search"></i><input id="search" placeholder="جستجو..."></div>
+      <button class="btn-ico" id="langBtn" title="زبان">FA</button>
+      <button class="btn-ico" id="profileBtn" title="پروفایل"><i class="fas fa-user"></i></button>
+      <button class="btn-ico" id="cartBtn" title="سبد">
+        <i class="fas fa-shopping-cart"></i>
+        <span class="badge hidden" id="cartCount">0</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- پنل پروفایل -->
+  <div class="panel hidden" id="profilePanel">
+    <div id="stepLogin">
+      <h3>ورود</h3>
+      <input id="phone" placeholder="09121234567" maxlength="11" dir="ltr">
+      <p class="err" id="phoneErr"></p>
+      <button class="btn-main" id="sendCode" style="width:100%">دریافت کد</button>
+    </div>
+    <div id="stepCode" class="hidden">
+      <h3>کد تایید</h3>
+      <p style="font-size:.8rem">کد تست: <b id="demoCode"></b></p>
+      <input id="code" placeholder="12345" maxlength="5" dir="ltr">
+      <p class="err" id="codeErr"></p>
+      <button class="btn-main" id="verifyCode" style="width:100%">تایید</button>
+    </div>
+    <div id="stepName" class="hidden">
+      <h3>نام شما</h3>
+      <input id="name" placeholder="علی رضایی">
+      <p class="err" id="nameErr"></p>
+      <button class="btn-main" id="saveName" style="width:100%">ذخیره</button>
+    </div>
+    <div id="stepProfile" class="hidden" style="text-align:center">
+      <div style="width:60px;height:60px;border-radius:50%;background:linear-gradient(135deg,#a855f7,#00d4ff);margin:0 auto 10px;display:flex;align-items:center;justify-content:center;font-size:1.6rem" id="pInitial">?</div>
+      <h4 id="pName" style="color:#a855f7">---</h4>
+      <p id="pPhone" dir="ltr">---</p>
+      <button class="btn-main" id="logout" style="width:100%;background:#d33;margin-top:8px">خروج</button>
+    </div>
+  </div>
+
+  <!-- پنل سبد -->
+  <div class="panel hidden" id="cartPanel">
+    <h3>سبد خرید</h3>
+    <ul id="cartList" style="list-style:none;margin:10px 0;font-size:.85rem"></ul>
+    <div>جمع کل: <b id="cartTotal">0</b></div>
+    <button class="btn-main" id="checkout" style="width:100%;margin-top:8px">ثبت سفارش</button>
+  </div>
+
+  <section class="hero">
+    <p>Welcome to</p>
+    <h1>FARA</h1>
+    <h2>Dream • Create • Build</h2>
+    <p>یک استودیوی خلاق و گروه توسعه بازی که هدفش زنده کردن تخیل از طریق بازی، نرم‌افزار و تکنولوژی است. ما باور داریم هر ایده‌ای لایق تبدیل شدن به واقعیت است.</p>
+    <div class="hero-btns">
+      <a href="#games" class="btn-main" style="text-decoration:none">مشاهده بازی‌ها →</a>
+      <a href="#support" class="btn-out" style="text-decoration:none">پشتیبانی</a>
+    </div>
+  </section>
+
+  <!-- کارت‌های اصلی -->
+  <section class="section cards">
+    <div class="card">
+      <h3>درباره فارا</h3>
+      <p style="color:#c9b8ff;font-size:.85rem;line-height:1.7">فارا یک استودیوی خلاق و گروه توسعه بازی است که هدفش زنده کردن تخیل از طریق بازی، نرم‌افزار و تکنولوژی است. ما باور داریم هر ایده‌ای لایق تبدیل به واقعیت است.</p>
+    </div>
+    <div class="card">
+      <h3>آخرین اخبار</h3>
+      <div class="news-item">
+        <img src="https://images.unsplash.com/photo-1555066931-4365d14bab8c?w=200">
+        <div><h5>FARA CODE v1.0 منتشر شد!</h5><p>۱۳ نوامبر ۲۰۲۶</p></div>
+      </div>
+      <div class="news-item">
+        <img src="https://images.unsplash.com/photo-1518709268805-4e9042af9f23?w=200">
+        <div><h5>آپدیت جدید FARA Factory</h5><p>۱۰ نوامبر ۲۰۲۶</p></div>
+      </div>
+      <div class="news-item">
+        <img src="https://images.unsplash.com/photo-1451187580459-43490279c0fa?w=200">
+        <div><h5>وب‌سایت رسمی FARA راه‌اندازی شد!</h5><p>۵ نوامبر ۲۰۲۶</p></div>
+      </div>
+    </div>
+    <div class="card">
+      <h3>پشتیبانی سریع</h3>
+      <p style="color:#c9b8ff;font-size:.85rem;line-height:1.7">
+        📞 ۰۹۰۵۹۴۰۴۸۹۴<br>
+        📱 روبیکا: ۰۹۲۱۵۸۹۲۴۳۶<br>
+        ✉️ mohammadrezakarju@gmail.com<br>
+        ⏰ شنبه تا پنجشنبه ۹ تا ۱۸
+      </p>
+    </div>
+  </section>
+
+  <!-- بازی‌ها -->
+  <section class="games-section" id="games">
+    <h2 class="section-title">🎮 بازی‌های ما</h2>
+    <div class="games-grid" id="gamesGrid"></div>
+  </section>
+
+  <!-- کارت‌های میانی -->
+  <section class="cards2">
+    <div class="card2"><div><h4>فروشگاه</h4><p>محصولات اختصاصی</p></div><i class="fas fa-tshirt"></i></div>
+    <div class="card2"><div><h4>دانلودها</h4><p>آخرین نسخه‌ها</p></div><i class="fas fa-download"></i></div>
+    <div class="card2"><div><h4>انجمن</h4><p>عضویت در فارا</p></div><i class="fas fa-users"></i></div>
+  </section>
+
+  <!-- فروشگاه -->
+  <!-- بخش دانلودها -->
+<section class="store" id="downloads">
+  <h2 class="section-title">⬇️ دانلودها</h2>
+  <div class="store-grid">
+    <div class="store-item">
+  <i class="fas fa-car" style="font-size:3rem;color:#00d4ff"></i>
+  <h4>Extreme Car Driving</h4>
+  <div class="price">160مگابایت
+  </div>
+  <a href="extreme-car.apk" download class="btn-main" style="display:block;text-decoration:none;text-align:center;padding:8px">دانلود</a>
+</div>
+<!-- کارت Top Speed -->
+<div class="store-item">
+  <i class="fas fa-tachometer-alt" style="font-size:3rem;color:#00d4ff"></i>
+  <h4>Top Speed</h4>
+  <div class="price">۱۲۸ مگابایت</div>
+  <a href="topspeed.apk" download class="btn-main" style="display:block;text-decoration:none;text-align:center;padding:8px">دانلود</a>
+</div>
+
+<!-- کارت Driving Zone -->
+<div class="store-item">
+  <i class="fas fa-road" style="font-size:3rem;color:#00d4ff"></i>
+  <h4>Driving Zone</h4>
+  <div class="price">۲۴۹ مگابایت</div>
+  <a href="driving-zone.apk" download class="btn-main" style="display:block;text-decoration:none;text-align:center;padding:8px">دانلود</a>
+</div>
+
+    <!-- کارت Traffic Racer -->
+    <div class="store-item">
+      <i class="fas fa-gamepad" style="font-size:3rem;color:#00d4ff"></i>
+      <h4>Traffic Racer</h4>
+      <div class="price">۸۲۲ مگابایت</div>
+      <a href="traffic-racer.apk" download class="btn-main" style="display:block;text-decoration:none;text-align:center;padding:8px">دانلود</a>
+    </div>
+
+    <!-- کارت کلاچ -->
+    <div class="store-item">
+      <i class="fas fa-car" style="font-size:3rem;color:#00d4ff"></i>
+      <h4>کلاچ (Clutch)</h4>
+      <div class="price">۳۶۳ مگابایت</div>
+      <a href="clutch.apk" download class="btn-main" style="display:block;text-decoration:none;text-align:center;padding:8px">دانلود</a>
+    </div>
+
+  </div>
+</section>
+
+<!-- بخش فروشگاه -->
+<section class="store" id="store">
+  <h2 class="section-title">🛒 فروشگاه فارا</h2>
+  <div class="store-grid" id="storeGrid"></div>
+</section>
+
+  <!-- پشتیبانی -->
+  <section class="support-section" id="support">
+    <h2 class="section-title">📞 پشتیبانی FARA</h2>
+    <div class="support-grid">
+      <div class="support-card">
+        <i class="fas fa-phone"></i>
+        <h4>شماره پشتیبانی</h4>
+        <a href="tel:09059404894">۰۹۰۵۹۴۰۴۸۹۴</a>
+      </div>
+      <div class="support-card">
+        <i class="fas fa-comments"></i>
+        <h4>پیام‌رسان روبیکا</h4>
+        <a href="#">۰۹۲۱۵۸۹۲۴۳۶</a>
+      </div>
+      <div class="support-card">
+        <i class="fas fa-envelope"></i>
+        <h4>ایمیل</h4>
+        <a href="mailto:mohammadrezakarju@gmail.com">mohammadrezakarju@gmail.com</a>
+      </div>
+      <div class="support-card">
+        <i class="fas fa-clock"></i>
+        <h4>ساعات پاسخگویی</h4>
+        <p>شنبه تا پنجشنبه ۹ تا ۱۸</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- فرم تماس -->
+  <section class="contact-form" id="contact">
+    <h2 class="section-title">✉️ تماس با ما</h2>
+    <form id="contactForm">
+      <input type="text" id="cName" placeholder="نام شما" required>
+      <input type="email" id="cEmail" placeholder="ایمیل" dir="ltr" required>
+      <textarea id="cMsg" placeholder="پیام شما..." required></textarea>
+      <button type="submit" class="btn-main" style="width:100%">ارسال پیام</button>
+    </form>
+  </section>
+
+  <!-- سوالات متداول -->
+  <section class="faq" id="faq">
+    <h2 class="section-title">❓ سوالات متداول</h2>
+    <div class="faq-item">
+      <h4>FARA چیست؟</h4>
+      <p>یک استودیوی خلاق بازی‌سازی و توسعه نرم‌افزار که روی بازی‌ها، ابزارها و ایده‌های نوآورانه کار می‌کند.</p>
+    </div>
+    <div class="faq-item">
+      <h4>چطور سفارش ثبت کنم؟</h4>
+      <p>از بخش فروشگاه محصول را به سبد اضافه کن و روی «ثبت سفارش» بزن.</p>
+    </div>
+    <div class="faq-item">
+      <h4>پرداخت چطور است؟</h4>
+      <p>در حال حاضر کارت‌به‌کارت است. به‌زودی درگاه پرداخت آنلاین اضافه می‌شود.</p>
+    </div>
+    <div class="faq-item">
+      <h4>چطور با پشتیبانی تماس بگیرم؟</h4>
+      <p>از طریق شماره ۰۹۰۵۹۴۰۴۸۹۴، روبیکا ۰۹۲۱۵۸۹۲۴۳۶ یا ایمیل mohammadrezakarju@gmail.com</p>
+    </div>
+    <div class="faq-item">
+      <h4>امکان بازگشت کالا هست؟</h4>
+      <p>بله تا ۷ روز پس از دریافت، در صورت سالم بودن کالا.</p>
+    </div>
+    <div class="faq-item">
+      <h4>بازی‌های شما کدام‌اند؟</h4>
+      <p>در حال حاضر FARA Factory، کلاچ و اسپرت سوار ۲ از پروژه‌های ما هستند.</p>
+    </div>
+  </section>
+
+  <footer>
+    <div>© 2026 FARA — تمامی حقوق محفوظ است.</div>
+    <div>FARA • DREAM • CREATE • BUILD</div>
+    <div>Follow Us: <i class="fab fa-youtube"></i> <i class="fab fa-telegram"></i> <i class="fab fa-discord"></i> <i class="fab fa-github"></i></div>
+    <div style="width:100%; text-align:center; margin-top:8px; color:#a855f7;">
+  طراح و توسعه‌دهنده: <strong>MohammadReza Karju</strong>
+</div>
+  </footer>
+</div>
+
+<!-- مودال پروژه -->
+<div class="modal hidden" id="projModal">
+  <div class="modal-box">
+    <h3 id="mTitle"></h3>
+    <img id="mImg" style="width:100%;border-radius:8px;margin:10px 0" src="">
+    <p id="mDesc" style="color:#c9b8ff;font-size:.85rem"></p>
+    <button class="btn-main" id="mClose" style="width:100%;margin-top:10px">بستن</button>
+  </div>
+</div>
+
+<div class="toast hidden" id="toast"></div>
+
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+  const $ = id => document.getElementById(id);
+
+  const GAMES = [
+  { id:'drivingzone', title:'Driving Zone', tag:'ماشین‌سواری', img:'https://images.unsplash.com/photo-1449965408869-eaa3f722e40d?w=600', desc:'بازی رانندگی در جاده‌های آلمان با ماشین‌های متنوع.' },
+  { id:'topspeed', title:'Top Speed', tag:'ماشین‌سواری', img:'https://images.unsplash.com/photo-1503376780353-7e6692767b70?w=600', desc:'بازی سرعتی و هیجانی ماشین‌سواری با حالت‌های متنوع.' },
+  { id:'extreme', title:'Extreme Car Driving', tag:'ماشین‌سواری', img:'images/extreme.jpg', desc:'شبیه‌ساز رانندگی شدید با ماشین‌های متنوع.' },
+    { id:'factory', title:'FARA Factory', tag:'ترسناک', img:'https://images.unsplash.com/photo-1518709268805-4e9042af9f23?w=600', desc:'یک بازی ترسناک و معمایی در دنیایی تاریک و اسرارآمیز.' },
+    { id:'clutch', title:'کلاچ (Clutch)', tag:'ماشین‌سواری', img:'https://images.unsplash.com/photo-1502877338535-766e1452684a?w=600', desc:'بازی ماشین‌سواری هیجانی با پیست‌های متنوع و چالش‌های سرعت.' },
+    { id:'sport2', title:'اسپرت سوار ۲', tag:'ورزشی / مسابقه‌ای', img:'https://images.unsplash.com/photo-1449965408869-eaa3f722e40d?w=600', desc:'ادامه‌ای بر بازی محبوب اسپرت سوار با ماشین‌ها و پیست‌های جدید.' }
+  ];
+
+  const STORE = [
+    { title:'FARA Sticker', price:20000, img:'https://images.unsplash.com/photo-1572375992501-4b0892d50c69?w=400' }
+  ];
+
+  // رندر بازی‌ها
+  $('gamesGrid').innerHTML = GAMES.map(g => `
+    <div class="game-card" data-id="${g.id}">
+      <img src="${g.img}" alt="${g.title}">
+      <div class="g-info">
+        <h4>${g.title}</h4>
+        <p>${g.desc}</p>
+        <span class="g-tag">${g.tag}</span>
+      </div>
+    </div>`).join('');
+  $('gamesGrid').querySelectorAll('.game-card').forEach(el => {
+    el.onclick = () => {
+      const g = GAMES.find(x => x.id === el.dataset.id);
+      $('mTitle').textContent = g.title;
+      $('mImg').src = g.img;
+      $('mDesc').textContent = g.desc;
+      $('projModal').classList.remove('hidden');
+    };
+  });
+  $('mClose').onclick = () => $('projModal').classList.add('hidden');
+  $('projModal').onclick = e => { if (e.target.id === 'projModal') $('projModal').classList.add('hidden'); };
+
+  // رندر فروشگاه
+  $('storeGrid').innerHTML = STORE.map((p, i) => `
+    <div class="store-item">
+      <img src="${p.img}">
+      <h4>${p.title}</h4>
+      <div class="price">${p.price.toLocaleString('fa-IR')} تومان</div>
+      <button class="btn-main" data-idx="${i}">افزودن به سبد</button>
+    </div>`).join('');
+  $('storeGrid').querySelectorAll('button[data-idx]').forEach(btn => {
+    btn.onclick = () => {
+      const p = STORE[+btn.dataset.idx];
+      const cart = JSON.parse(localStorage.getItem('cart') || '[]');
+      cart.push(p);
+      localStorage.setItem('cart', JSON.stringify(cart));
+      updateCart();
+      showToast(`«${p.title}» به سبد اضافه شد`);
+    };
+  });
+
+  // سبد خرید
+  function updateCart() {
+    const cart = JSON.parse(localStorage.getItem('cart') || '[]');
+    const badge = $('cartCount');
+    badge.textContent = cart.length;
+    badge.classList.toggle('hidden', cart.length === 0);
+    $('cartList').innerHTML = cart.length
+      ? cart.map(i => `<li>${i.title} — ${i.price.toLocaleString('fa-IR')} تومان</li>`).join('')
+      : '<li>سبد خالی است</li>';
+    const total = cart.reduce((s, i) => s + i.price, 0);
+    $('cartTotal').textContent = total.toLocaleString('fa-IR') + ' تومان';
+  }
+  $('cartBtn').onclick = e => {
+    e.stopPropagation();
+    $('cartPanel').classList.toggle('hidden');
+    $('profilePanel').classList.add('hidden');
+    updateCart();
+  };
+  $('checkout').onclick = () => {
+    const cart = JSON.parse(localStorage.getItem('cart') || '[]');
+    if (!cart.length) return showToast('سبد خالی است');
+    localStorage.setItem('cart', '[]');
+    updateCart();
+    $('cartPanel').classList.add('hidden');
+    showToast('سفارش ثبت شد ✅ (با پشتیبانی تماس بگیرید)');
+  };
+
+  // پنل پروفایل
+  $('profileBtn').onclick = e => {
+    e.stopPropagation();
+    $('profilePanel').classList.toggle('hidden');
+    $('cartPanel').classList.add('hidden');
+    const user = JSON.parse(localStorage.getItem('user') || 'null');
+    if (user) {
+      $('stepLogin').classList.add('hidden');
+      $('stepCode').classList.add('hidden');
+      $('stepName').classList.add('hidden');
+      $('stepProfile').classList.remove('hidden');
+      $('pInitial').textContent = user.name.charAt(0);
+      $('pName').textContent = user.name;
+      $('pPhone').textContent = user.phone;
+    } else {
+      $('stepLogin').classList.remove('hidden');
+      $('stepProfile').classList.add('hidden');
+    }
+  };
+
+  let code = '', phone = '';
+  $('sendCode').onclick = () => {
+    const p = $('phone').value.trim();
+    if (!/^09\d{9}$/.test(p)) { $('phoneErr').textContent = 'شماره معتبر نیست'; return; }
+    $('phoneErr').textContent = '';
+    phone = p;
+    code = Math.floor(10000 + Math.random() * 90000).toString();
+    $('demoCode').textContent = code;
+    $('stepLogin').classList.add('hidden');
+    $('stepCode').classList.remove('hidden');
+  };
+  $('verifyCode').onclick = () => {
+    if ($('code').value.trim() !== code) { $('codeErr').textContent = 'کد اشتباه است'; return; }
+    $('stepCode').classList.add('hidden');
+    $('stepName').classList.remove('hidden');
+  };
+  $('saveName').onclick = () => {
+    const n = $('name').value.trim();
+    if (n.length < 3) { $('nameErr').textContent = 'نام کوتاه است'; return; }
+    localStorage.setItem('user', JSON.stringify({ name: n, phone }));
+    $('stepName').classList.add('hidden');
+    $('stepProfile').classList.remove('hidden');
+    $('pInitial').textContent = n.charAt(0);
+    $('pName').textContent = n;
+    $('pPhone').textContent = phone;
+  };
+  $('logout').onclick = () => {
+    localStorage.removeItem('user');
+    $('stepProfile').classList.add('hidden');
+    $('stepLogin').classList.remove('hidden');
+  };
+
+  // بستن پنل با کلیک بیرون
+  document.addEventListener('click', e => {
+    if (!e.target.closest('.panel') && !e.target.closest('.btn-ico')) {
+      $('profilePanel').classList.add('hidden');
+      $('cartPanel').classList.add('hidden');
+    }
+  });
+
+  // جستجو
+  $('search').oninput = () => {
+    const q = $('search').value.trim().toLowerCase();
+    document.querySelectorAll('.game-card, .store-item').forEach(el => {
+      el.style.opacity = q && !el.textContent.toLowerCase().includes(q) ? '0.2' : '1';
+    });
+  };
+
+  // FAQ
+  document.querySelectorAll('.faq-item').forEach(item => {
+    item.onclick = () => item.classList.toggle('open');
+  });
+
+  // فرم تماس
+  $('contactForm').onsubmit = e => {
+    e.preventDefault();
+    showToast('پیام شما ارسال شد ✅ به‌زودی پاسخ می‌دهیم');
+    $('contactForm').reset();
+  };
+
+  // Toast
+  let toastTimer;
+  function showToast(msg) {
+    const t = $('toast');
+    t.textContent = msg;
+    t.classList.remove('hidden');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => t.classList.add('hidden'), 2500);
+  }
+
+  // تغییر زبان
+  let isRTL = true;
+  $('langBtn').onclick = () => {
+    isRTL = !isRTL;
+    document.documentElement.dir = isRTL ? 'rtl' : 'ltr';
+    $('langBtn').textContent = isRTL ? 'FA' : 'EN';
+  };
+
+  updateCart();
+});
+</script>
+</body>
+</html>
